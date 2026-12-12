@@ -1,0 +1,67 @@
+﻿{
+    "script":  "Invoke-LabSecurityEventCollection",
+    "purpose":  "Security posture and event collection (first response)",
+    "incident":  "INC0010032",
+    "executedBy":  "Charles Hawkins (run); toolkit authored by Claude",
+    "startedUtc":  "2026-12-10T01:09:57.9527177Z",
+    "finishedUtc":  "2026-12-10T01:10:01.3793784Z",
+    "psVersion":  "5.1.26100.10248",
+    "elevated":  false,
+    "redacted":  true,
+    "results":  [
+                    {
+                        "Check":  "Microsoft Defender Antivirus status",
+                        "Status":  "OK",
+                        "Observation":  "AV enabled: True; real-time: True; signature age: 0 day(s); tamper protection: True",
+                        "Detail":  "Signature version 1.465.19.0, last updated 12/09/2026 07:01:07; last quick scan age 1 day(s)"
+                    },
+                    {
+                        "Check":  "Defender detections (Operational log 1116/1117, last 7 days)",
+                        "Status":  "OK",
+                        "Observation":  "No detections or remediation events recorded",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Windows Firewall profiles",
+                        "Status":  "OK",
+                        "Observation":  "Domain: True; Private: True; Public: True",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "User Account Control",
+                        "Status":  "OK",
+                        "Observation":  "EnableLUA: 1; admin consent prompt behaviour: 5",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Failed logons (Security 4625, last 7 days)",
+                        "Status":  "ACCESS_DENIED",
+                        "Observation":  "Security log not readable in this session (requires elevation). Escalate log collection to the security team.",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Explicit-credential logons (Security 4648, last 7 days)",
+                        "Status":  "ACCESS_DENIED",
+                        "Observation":  "Security log not readable in this session (requires elevation). Escalate log collection to the security team.",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "PowerShell script-block events (4104, last 7 days)",
+                        "Status":  "INFO",
+                        "Observation":  "200 or more (query capped at 200) script-block logging event(s) (content not collected)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Unexpected shutdowns (System 41/6008, last 7 days)",
+                        "Status":  "OK",
+                        "Observation":  "0 unexpected shutdown event(s)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Containment actions not executed (documentation)",
+                        "Status":  "INFO",
+                        "Observation":  "Not performed by this script: network isolation, credential reset, session revocation, quarantine or log export. These are containment decisions for the security team and require authorisation.",
+                        "Detail":  ""
+                    }
+                ]
+}

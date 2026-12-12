@@ -1,0 +1,196 @@
+{
+  "project": "Enterprise IT Service Desk Laboratory",
+  "milestone": 1,
+  "company": "Northstar Technologies - LAB",
+  "generated": "2026-12-09 21:27",
+  "generator": "scripts/generate_lab_data.py",
+  "seed": 20261209,
+  "total_records": 285,
+  "encoding": "UTF-8 (ASCII content), CRLF line endings, comma-delimited, RFC 4180 quoting",
+  "validation": {
+    "passed": 87,
+    "failed": 0
+  },
+  "excluded_pilot_records": {
+    "employee_number": [
+      "LAB-EMP-0000"
+    ],
+    "user_name": [
+      "lab.guard.test",
+      "lab.pilot.user"
+    ],
+    "email": [
+      "pilot.user@example.com"
+    ],
+    "ci_name": [
+      "LAB-SRV-0000",
+      "LAB-WS-0000"
+    ],
+    "asset_tag": [
+      "LAB-PC-0000"
+    ],
+    "serial_number": [
+      "LABSN-PC-0000",
+      "LABSN-SRV-0000"
+    ],
+    "ci_id": [
+      "LAB-CI-0000"
+    ],
+    "ip_address": [
+      "10.10.0.10",
+      "10.20.0.10"
+    ]
+  },
+  "files": [
+    {
+      "upload_order": 1,
+      "file": "data/lab_users.csv",
+      "records": 100,
+      "bytes": 18136,
+      "sha256": "5c096d3530b5bd8bdf624b80564416d4ab3e6e3160da083c253ac6b2709c7200",
+      "headers": [
+        "employee_number",
+        "user_name",
+        "first_name",
+        "last_name",
+        "email",
+        "title",
+        "department",
+        "company",
+        "phone",
+        "manager_user_name",
+        "active"
+      ],
+      "staging_table": "LAB User Import (u_lab_user_import)",
+      "transform_map": "LAB User Transform",
+      "target": "sys_user",
+      "unique_key": "user_name (coalesce)",
+      "notes": "Run the transform twice if any manager lookup is skipped; rows are ordered managers-first so one pass should resolve all."
+    },
+    {
+      "upload_order": 2,
+      "file": "data/lab_computers.csv",
+      "records": 100,
+      "bytes": 23864,
+      "sha256": "bc15fa289ef4e0c29a62d363d4aacdb34b08714900c242c8587abd2b95923cde",
+      "headers": [
+        "asset_tag",
+        "name",
+        "serial_number",
+        "manufacturer",
+        "model_number",
+        "os",
+        "os_version",
+        "cpu_type",
+        "ram_mb",
+        "disk_space_gb",
+        "ip_address",
+        "mac_address",
+        "assigned_to_user_name",
+        "department",
+        "company",
+        "install_status"
+      ],
+      "staging_table": "LAB Computer Import (u_lab_computer_import)",
+      "transform_map": "LAB Computer Transform",
+      "target": "cmdb_ci_computer via IRE",
+      "unique_key": "serial_number (Hardware identification rule)",
+      "notes": "Requires users loaded first (assigned_to). Platform asset management will create hardware assets and may create 'Unknown' product models (see E49)."
+    },
+    {
+      "upload_order": 3,
+      "file": "data/lab_infrastructure_cis.csv",
+      "records": 20,
+      "bytes": 4719,
+      "sha256": "a2173dfa55bb13a35dd668273362a585efad69efdbdd82ac5d318898afb02075",
+      "headers": [
+        "ci_id",
+        "ci_class",
+        "name",
+        "serial_number",
+        "ip_address",
+        "mac_address",
+        "manufacturer",
+        "model_number",
+        "os",
+        "os_version",
+        "short_description",
+        "support_group",
+        "company",
+        "install_status"
+      ],
+      "staging_table": "LAB Infrastructure CI Import (u_lab_infra_ci_import)",
+      "transform_map": "LAB Infrastructure CI Transform",
+      "target": "cmdb_ci_* classes via IRE",
+      "unique_key": "serial_number (Hardware identification rule)",
+      "notes": "Rows show 'Ignored' on success because IRE performs the write."
+    },
+    {
+      "upload_order": 4,
+      "file": "data/lab_incidents.csv",
+      "records": 40,
+      "bytes": 10926,
+      "sha256": "4f1daa86be8c34e4f56fa0e93db0167b2f80f53ba9ea209ab59d5333fcddea8d",
+      "headers": [
+        "lab_id",
+        "caller_user_name",
+        "short_description",
+        "description",
+        "category",
+        "subcategory",
+        "impact",
+        "urgency",
+        "contact_type",
+        "assignment_group",
+        "cmdb_ci_name",
+        "company",
+        "scenario"
+      ],
+      "staging_table": "LAB Incident Import (u_lab_incident_import)",
+      "transform_map": "LAB Incident Transform",
+      "target": "incident",
+      "unique_key": "correlation_id = lab_id",
+      "notes": "Requires users and CIs loaded first. Existing LAB incidents are never overwritten on re-run."
+    },
+    {
+      "upload_order": 5,
+      "file": "data/lab_kb_articles.csv",
+      "records": 10,
+      "bytes": 8496,
+      "sha256": "c8b37ca0fcd0be94ced9bdace1aff9cc273d689acb192e4783073e5de2d28259",
+      "headers": [
+        "article_id",
+        "short_description",
+        "text",
+        "knowledge_base",
+        "workflow_state",
+        "author_user_name",
+        "meta"
+      ],
+      "staging_table": "LAB Knowledge Import (u_lab_kb_import)",
+      "transform_map": "LAB Knowledge Transform",
+      "target": "kb_knowledge",
+      "unique_key": "short_description (coalesce)",
+      "notes": "Requires users loaded first (author)."
+    },
+    {
+      "upload_order": 6,
+      "file": "data/lab_service_requests.csv",
+      "records": 15,
+      "bytes": 1540,
+      "sha256": "982cf03fefef2ac88e54a82d6f5bfd64ebf4d0da64b1725a1b686546361c363c",
+      "headers": [
+        "request_id",
+        "catalog_item",
+        "requested_for_user_name",
+        "quantity",
+        "notes"
+      ],
+      "staging_table": "Not imported",
+      "transform_map": "Service Catalog order (normal request lifecycle)",
+      "target": "sc_request / sc_req_item",
+      "unique_key": "request_id kept in request notes",
+      "notes": "Do not load into request tables. Order through the catalog after approval."
+    }
+  ]
+}

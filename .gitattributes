@@ -1,0 +1,4 @@
+# Store every file byte-for-byte (no line-ending conversion), so the SHA-256 values in
+# documentation/evidence/milestone-3/E89_sanitisation_manifest.md and data/IMPORT_MANIFEST.md
+# verify on any platform after cloning.
+* -text

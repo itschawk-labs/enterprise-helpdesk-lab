@@ -1,0 +1,16 @@
+request_id,catalog_item,requested_for_user_name,quantity,notes
+LAB-REQ-001,Standard Laptop,lab.rowan.ashcombe,1,New hire equipment
+LAB-REQ-002,Standard Laptop,lab.nyle.larkspur,1,Replacement for ageing device
+LAB-REQ-003,Standard Laptop,lab.indigo.oakhaven,1,New hire equipment
+LAB-REQ-004,Standard Laptop,lab.yarrow.pinecrest,1,Role change requires laptop
+LAB-REQ-005,Install Software,lab.rowan.brightwater,1,Requires PDF editing software for contract review
+LAB-REQ-006,Install Software,lab.marlo.fallowmere,1,Requires data analysis tool for monthly reporting
+LAB-REQ-007,Install Software,lab.zephyr.brightwater,1,Requires diagramming software for process documentation
+LAB-REQ-008,Install Software,lab.finley.stillwater,1,Requires project scheduling software
+LAB-REQ-009,Loaner Laptop,lab.zephyr.thornfield,1,Needed from next Monday for two weeks while device is repaired
+LAB-REQ-010,Loaner Laptop,lab.kendry.mossgrove,1,Needed for a one-week off-site training course
+LAB-REQ-011,Loaner Laptop,lab.nyle.ashcombe,1,Needed for three days for a client visit
+LAB-REQ-012,Wireless keyboard and  mouse,lab.avery.juniperlane,1,Justification: ergonomic setup recommended for hot-desk area
+LAB-REQ-013,Wireless keyboard and  mouse,lab.harlow.brightwater,1,Justification: current wired keyboard has failing keys
+LAB-REQ-014,Wireless keyboard and  mouse,lab.marlo.ravensby,1,Justification: new hire workstation setup
+LAB-REQ-015,Wireless keyboard and  mouse,lab.perrin.dunmore,1,Justification: docking station setup for hybrid work

@@ -1,0 +1,36 @@
+﻿Enterprise IT Service Desk Laboratory - diagnostic report
+Script        : Invoke-LabNetworkDiagnostics
+Purpose       : Network connectivity and DNS resolution
+Incident      : INC0010003
+Executed by   : Charles Hawkins (run); toolkit authored by Claude
+Started (UTC) : 2026-12-10 01:04:53
+Finished (UTC): 2026-12-10 01:05:08
+PowerShell    : 5.1.26100.10248   Elevated: False   Redaction: True
+Mode          : read-only diagnostics; no settings changed
+Summary       : OK=6, INFO=4, FAIL=1
+----------------------------------------------------------------------------------------------------
+[OK] Active adapters and IP configuration
+    2 active adapter(s)
+      Ethernet 2: IPv4 <PRIVATE-IPv4-HOSTONLY>/24; gateway 
+      Wi-Fi: IPv4 <PRIVATE-IPv4-WIFI>/24; gateway <PRIVATE-IPv4-GATEWAY>
+[INFO] Configured DNS servers
+    1 interface(s) with DNS servers
+      Wi-Fi: <PRIVATE-IPv4-GATEWAY>
+[INFO] DNS suffix search list
+    Suffix search list: (none). Short internal names only resolve if a matching suffix or DNS zone exists.
+[OK] Default gateway reachability (ICMP)
+    Gateway <PRIVATE-IPv4-GATEWAY> replies to ping: True (some gateways block ICMP)
+[FAIL] DNS resolution: intranet.northstar.lab
+    Did not resolve after 265 ms: intranet.northstar.lab : DNS name does not exist
+[OK] DNS resolution: www.example.com
+    Resolved in 62 ms -> <IPv6-GLOBAL>, <IPv6-GLOBAL>, <PUBLIC-IPv4>, <PUBLIC-IPv4>
+[OK] DNS resolution: learn.microsoft.com
+    Resolved in 144 ms -> <IPv6-GLOBAL>, <IPv6-GLOBAL>, <PUBLIC-IPv4>
+[OK] TCP reachability: www.example.com:443
+    Connected in 1410 ms
+[OK] TCP reachability: learn.microsoft.com:443
+    Connected in 689 ms
+[INFO] WinHTTP proxy
+    Current WinHTTP proxy settings:     Direct access (no proxy server).
+[INFO] DNS client cache size
+    0 cached entries (cache not flushed by this read-only script)

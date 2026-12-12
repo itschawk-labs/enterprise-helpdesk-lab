@@ -1,0 +1,35 @@
+﻿Enterprise IT Service Desk Laboratory - diagnostic report
+Script        : Invoke-LabApplicationDiagnostics
+Purpose       : Application and email service connectivity
+Incident      : INC0010016
+Executed by   : Charles Hawkins (run); toolkit authored by Claude
+Started (UTC) : 2026-12-10 01:05:13
+Finished (UTC): 2026-12-10 01:05:18
+PowerShell    : 5.1.26100.10248   Elevated: False   Redaction: True
+Mode          : read-only diagnostics; no settings changed
+Summary       : OK=8, ERROR=1, INFO=3
+----------------------------------------------------------------------------------------------------
+[OK] Endpoint outlook.office365.com - DNS
+    Resolved in 38 ms (CNAME outlook.cloud.microsoft)
+[OK] Endpoint outlook.office365.com - TCP 443
+    Connected in 133 ms
+[ERROR] Endpoint outlook.office365.com - HTTPS HEAD
+    Operation is not valid due to the current state of the object.
+[OK] Endpoint login.microsoftonline.com - DNS
+    Resolved in 61 ms (CNAME login.mso.msidentity.com)
+[OK] Endpoint login.microsoftonline.com - TCP 443
+    Connected in 72 ms
+[OK] Endpoint login.microsoftonline.com - HTTPS HEAD
+    HTTP 200 in 452 ms (TLS handshake completed)
+[OK] Endpoint www.example.com - DNS
+    Resolved in 6 ms
+[OK] Endpoint www.example.com - TCP 443
+    Connected in 51 ms
+[OK] Endpoint www.example.com - HTTPS HEAD
+    HTTP 200 in 251 ms (TLS handshake completed)
+[INFO] Proxy configuration (WinHTTP and user)
+    Current WinHTTP proxy settings:     Direct access (no proxy server).; user proxy: disabled
+[INFO] Local clock and time zone
+    Local time 2026-12-09 20:05:18 (Eastern Standard Time); UTC 01:05:18. Large clock skew breaks TLS and sign-in tokens.
+[INFO] Microsoft 365 Apps / Outlook client
+    Microsoft 365 Apps 16.0.20625.20174 (x64), channel <GUID>; Outlook processes running: 0

@@ -1,0 +1,22 @@
+﻿.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+secrets/
+private/
+*.log
+*.pcap
+*.pcapng
+__pycache__/
+.venv/
+node_modules/
+
+# Diagnostic toolkit output (may contain unsanitised host data - review before committing)
+diagnostic-output/
+practice/
+
+# Local-only configuration
+*.local.*

@@ -1,0 +1,85 @@
+﻿{
+    "script":  "Invoke-LabEndpointDiagnostics",
+    "purpose":  "Windows endpoint health and Windows Update state",
+    "incident":  "INC0010012",
+    "executedBy":  "Charles Hawkins (run); toolkit authored by Claude",
+    "startedUtc":  "2026-12-10T01:05:08.2218141Z",
+    "finishedUtc":  "2026-12-10T01:05:13.1043373Z",
+    "psVersion":  "5.1.26100.10248",
+    "elevated":  false,
+    "redacted":  true,
+    "results":  [
+                    {
+                        "Check":  "Operating system and build",
+                        "Status":  "INFO",
+                        "Observation":  "Microsoft Windows 11 Home 25H2, build 26200.10248, 64-bit",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Uptime since last boot",
+                        "Status":  "OK",
+                        "Observation":  "Up 0.3 days (last boot 2026-12-09 12:34)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "System drive free space",
+                        "Status":  "OK",
+                        "Observation":  "C: free: 22.6 GB (4.4 %). Threshold for feature/cumulative updates: 20 GB",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Service: wuauserv",
+                        "Status":  "OK",
+                        "Observation":  "Windows Update: Stopped, start type Manual (Manual/stopped is normal when idle)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Service: BITS",
+                        "Status":  "OK",
+                        "Observation":  "Background Intelligent Transfer Service: Running, start type Automatic (Manual/stopped is normal when idle)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Service: CryptSvc",
+                        "Status":  "OK",
+                        "Observation":  "Cryptographic Services: Running, start type Automatic (Manual/stopped is normal when idle)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Service: UsoSvc",
+                        "Status":  "OK",
+                        "Observation":  "Update Orchestrator Service: Running, start type Automatic (Manual/stopped is normal when idle)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Service: TrustedInstaller",
+                        "Status":  "OK",
+                        "Observation":  "Windows Modules Installer: Stopped, start type Manual (Manual/stopped is normal when idle)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Pending reboot markers",
+                        "Status":  "WARN",
+                        "Observation":  "Reboot pending: PendingFileRenameOperations",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Most recent installed updates (Get-HotFix)",
+                        "Status":  "OK",
+                        "Observation":  "Latest update installed: 2026-12-09",
+                        "Detail":  "KB5135566  Security Update  2026-12-09\nKB5135565  Security Update  2026-12-09\nKB5137282  Update  2026-12-09\nKB5132688  Security Update  2026-11-17\nKB5078674  Update  2026-02-27"
+                    },
+                    {
+                        "Check":  "Windows Update client events (System log, last 30 days)",
+                        "Status":  "OK",
+                        "Observation":  "15 recent events, 0 install failure(s) (event 20 / errors)",
+                        "Detail":  "2026-12-09 12:44  id 19  Installation Successful: Windows successfully installed the following update: Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version \u003cPUBLIC-IPv4\u003e) - Current Channel (Broad)\n2026-12-09 12:44  id 43  Installation Started: Windows has started installing the following update: Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version \u003cPUBLIC-IPv4\u003e) - Current Channel (Broad)\n2026-12-09 12:44  id 44  Windows Update started downloading an update.\n2026-12-09 12:34  id 19  Installation Successful: Windows successfully installed the following update: 2026-12 .NET Framework Security Update (KB5137282)\n2026-12-09 12:34  id 19  Installation Successful: Windows successfully installed the following update: 2026-12 Security Update (KB5135566) (26200.10248)\n2026-12-09 12:29  id 19  Installation Successful: Windows successfully installed the following update: Dell, Inc. Firmware Driver Update (0.1.24.0)\n2026-12-09 12:24  id 19  Installation Successful: Windows successfully installed the following update: Intel SoftwareComponent Driver Update (9.1.10501.3322)\n2026-12-09 12:24  id 43  Installation Started: Windows has started installing the following update: Intel SoftwareComponent Driver Update (9.1.10501.3322)\n2026-12-09 12:24  id 19  Installation Successful: Windows successfully installed the following update: Intel System Driver Update (2.4.10400.27)\n2026-12-09 12:23  id 43  Installation Started: Windows has started installing the following update: Intel System Driver Update (2.4.10400.27)\n2026-12-09 12:23  id 19  Installation Successful: Windows successfully installed the following update: Intel System Driver Update (2.4.10400.27)\n2026-12-09 12:23  id 43  Installation Started: Windows has started installing the following update: Intel System Driver Update (2.4.10400.27)\n2026-12-09 12:23  id 43  Installation Started: Windows has started installing the following update: Dell, Inc. Firmware Driver Update (0.1.24.0)\n2026-12-09 12:23  id 19  Installation Successful: Windows successfully installed the following update: Intel Corporation Extension Driver Update (32.0.101.9028)\n2026-12-09 12:23  id 43  Installation Started: Windows has started installing the following update: Intel Corporation Extension Driver Update (32.0.101.9028)"
+                    },
+                    {
+                        "Check":  "Repair procedures not executed (documentation)",
+                        "Status":  "INFO",
+                        "Observation":  "Not run by this read-only script: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow (require elevation and modify system files); Windows Update troubleshooter. Use only with change approval.",
+                        "Detail":  ""
+                    }
+                ]
+}

@@ -1,0 +1,85 @@
+﻿{
+    "script":  "Invoke-LabApplicationDiagnostics",
+    "purpose":  "Application and email service connectivity",
+    "incident":  "INC0010016",
+    "executedBy":  "Charles Hawkins (run); toolkit authored by Claude",
+    "startedUtc":  "2026-12-10T01:09:54.8666948Z",
+    "finishedUtc":  "2026-12-10T01:09:57.8429570Z",
+    "psVersion":  "5.1.26100.10248",
+    "elevated":  false,
+    "redacted":  true,
+    "results":  [
+                    {
+                        "Check":  "Endpoint outlook.office365.com - DNS",
+                        "Status":  "OK",
+                        "Observation":  "Resolved in 43 ms (CNAME outlook.cloud.microsoft)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Endpoint outlook.office365.com - TCP 443",
+                        "Status":  "OK",
+                        "Observation":  "Connected in 104 ms",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Endpoint outlook.office365.com - HTTPS HEAD",
+                        "Status":  "OK",
+                        "Observation":  "HTTP 417 in 568 ms (TLS handshake completed)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Endpoint login.microsoftonline.com - DNS",
+                        "Status":  "OK",
+                        "Observation":  "Resolved in 48 ms (CNAME login.mso.msidentity.com)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Endpoint login.microsoftonline.com - TCP 443",
+                        "Status":  "OK",
+                        "Observation":  "Connected in 46 ms",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Endpoint login.microsoftonline.com - HTTPS HEAD",
+                        "Status":  "OK",
+                        "Observation":  "HTTP 200 in 1423 ms (TLS handshake completed)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Endpoint www.example.com - DNS",
+                        "Status":  "OK",
+                        "Observation":  "Resolved in 7 ms",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Endpoint www.example.com - TCP 443",
+                        "Status":  "OK",
+                        "Observation":  "Connected in 33 ms",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Endpoint www.example.com - HTTPS HEAD",
+                        "Status":  "OK",
+                        "Observation":  "HTTP 200 in 357 ms (TLS handshake completed)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Proxy configuration (WinHTTP and user)",
+                        "Status":  "INFO",
+                        "Observation":  "Current WinHTTP proxy settings:     Direct access (no proxy server).; user proxy: disabled",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Local clock and time zone",
+                        "Status":  "INFO",
+                        "Observation":  "Local time 2026-12-09 20:09:57 (Eastern Standard Time); UTC 01:09:57. Large clock skew breaks TLS and sign-in tokens.",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Microsoft 365 Apps / Outlook client",
+                        "Status":  "INFO",
+                        "Observation":  "Microsoft 365 Apps 16.0.20625.20174 (x64), channel \u003cGUID\u003e; Outlook processes running: 0",
+                        "Detail":  ""
+                    }
+                ]
+}

@@ -1,0 +1,73 @@
+﻿{
+    "script":  "Invoke-LabIdentityDiagnostics",
+    "purpose":  "Identity and account status (sign-in, password, lockout)",
+    "incident":  "INC0010009",
+    "executedBy":  "Charles Hawkins (run); toolkit authored by Claude",
+    "startedUtc":  "2026-12-10T01:09:46.6587527Z",
+    "finishedUtc":  "2026-12-10T01:09:47.4414127Z",
+    "psVersion":  "5.1.26100.10248",
+    "elevated":  false,
+    "redacted":  true,
+    "results":  [
+                    {
+                        "Check":  "Session user context",
+                        "Status":  "INFO",
+                        "Observation":  "User \u003cHOST\u003e\\\u003cUSER\u003e; authentication NTLM; elevated session: False",
+                        "Detail":  "User SID: \u003cSID\u003e"
+                    },
+                    {
+                        "Check":  "Local administrators membership of current user",
+                        "Status":  "INFO",
+                        "Observation":  "Member of BUILTIN\\Administrators (token): False. Daily-use accounts should normally be standard users.",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Current local account state",
+                        "Status":  "OK",
+                        "Observation":  "Enabled: True; password last set <REDACTED-AGE>; password expires: <REDACTED-DATE>; principal source: Local",
+                        "Detail":  "LastLogon: <REDACTED-DATE>; PasswordRequired: <REDACTED>; UserMayChangePassword: True"
+                    },
+                    {
+                        "Check":  "Local password and lockout policy (net accounts)",
+                        "Status":  "INFO",
+                        "Observation":  "Lockout threshold: 10; lockout duration (min): 10; max password age (days): <REDACTED>; min length: <REDACTED>",
+                        "Detail":  "Force user logoff how long after time expires?:       Never\nMinimum password age (days):                          <REDACTED>\nMaximum password age (days):                          <REDACTED>\nMinimum password length:                              <REDACTED>\nLength of password history maintained:                <REDACTED>\nLockout threshold:                                    10\nLockout duration (minutes):                           10\nLockout observation window (minutes):                 10\nComputer role:                                        WORKSTATION\nThe command completed successfully.\n"
+                    },
+                    {
+                        "Check":  "Device join state (dsregcmd /status)",
+                        "Status":  "INFO",
+                        "Observation":  "AzureAdJoined : NO; EnterpriseJoined : NO; DomainJoined : NO; WorkplaceJoined : NO; AzureAdPrt : NO",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Computer domain / workgroup",
+                        "Status":  "INFO",
+                        "Observation":  "PartOfDomain: False; Domain/Workgroup: WORKGROUP",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Time synchronisation (Kerberos needs \u003c 5 min skew)",
+                        "Status":  "INFO",
+                        "Observation":  "Windows Time service not running, so w32tm cannot report sync status. W32Time is trigger-start on workgroup PCs; this is normal unless time-sync problems are suspected.",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Windows Time service",
+                        "Status":  "INFO",
+                        "Observation":  "W32Time status: Stopped; start type: Manual (stopped + Manual is normal for a trigger-start service on a workgroup \u003cHOST\u003e)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Stored credentials (count only, no contents)",
+                        "Status":  "INFO",
+                        "Observation":  "Windows Credential Manager entries for this user: <COUNT-REDACTED> (targets not recorded). Stale saved credentials are a common cause of repeated lockouts after a password change.",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Recent lockout events (Security log 4740/4625)",
+                        "Status":  "ACCESS_DENIED",
+                        "Observation":  "Security log not readable in this session (requires elevation or Event Log Readers membership). Lockout evidence must come from an administrator or the domain controller.",
+                        "Detail":  ""
+                    }
+                ]
+}

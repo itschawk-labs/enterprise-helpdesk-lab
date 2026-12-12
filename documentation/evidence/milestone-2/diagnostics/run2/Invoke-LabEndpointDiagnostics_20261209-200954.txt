@@ -1,0 +1,55 @@
+﻿Enterprise IT Service Desk Laboratory - diagnostic report
+Script        : Invoke-LabEndpointDiagnostics
+Purpose       : Windows endpoint health and Windows Update state
+Incident      : INC0010012
+Executed by   : Charles Hawkins (run); toolkit authored by Claude
+Started (UTC) : 2026-12-10 01:09:52
+Finished (UTC): 2026-12-10 01:09:54
+PowerShell    : 5.1.26100.10248   Elevated: False   Redaction: True
+Mode          : read-only diagnostics; no settings changed
+Summary       : INFO=2, OK=8, WARN=2
+----------------------------------------------------------------------------------------------------
+[INFO] Operating system and build
+    Microsoft Windows 11 Home 25H2, build 26200.10248, 64-bit
+[OK] Uptime since last boot
+    Up 0.3 days (last boot 2026-12-09 12:34)
+[WARN] System drive free space
+    C: free: 22.5 GB (4.4 %). Warn below 20 GB or 10 % free (updates need working space)
+[OK] Service: wuauserv
+    Windows Update: Stopped, start type Manual (Manual/stopped is normal when idle)
+[OK] Service: BITS
+    Background Intelligent Transfer Service: Running, start type Automatic (Manual/stopped is normal when idle)
+[OK] Service: CryptSvc
+    Cryptographic Services: Running, start type Automatic (Manual/stopped is normal when idle)
+[OK] Service: UsoSvc
+    Update Orchestrator Service: Running, start type Automatic (Manual/stopped is normal when idle)
+[OK] Service: TrustedInstaller
+    Windows Modules Installer: Stopped, start type Manual (Manual/stopped is normal when idle)
+[WARN] Pending reboot markers
+    Reboot pending: PendingFileRenameOperations
+[OK] Most recent installed updates (Get-HotFix)
+    Latest update installed: 2026-12-09
+      KB5135566  Security Update  2026-12-09
+      KB5135565  Security Update  2026-12-09
+      KB5137282  Update  2026-12-09
+      KB5132688  Security Update  2026-11-17
+      KB5078674  Update  2026-02-27
+[OK] Windows Update client events (System log, last 30 days)
+    15 recent events, 0 install failure(s) (event 20 / errors)
+      2026-12-09 12:44  id 19  Installation Successful: Windows successfully installed the following update: Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.465.19.0) - Current Channel (Broad)
+      2026-12-09 12:44  id 43  Installation Started: Windows has started installing the following update: Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.465.19.0) - Current Channel (Broad)
+      2026-12-09 12:44  id 44  Windows Update started downloading an update.
+      2026-12-09 12:34  id 19  Installation Successful: Windows successfully installed the following update: 2026-12 .NET Framework Security Update (KB5137282)
+      2026-12-09 12:34  id 19  Installation Successful: Windows successfully installed the following update: 2026-12 Security Update (KB5135566) (26200.10248)
+      2026-12-09 12:29  id 19  Installation Successful: Windows successfully installed the following update: Dell, Inc. Firmware Driver Update (0.1.24.0)
+      2026-12-09 12:24  id 19  Installation Successful: Windows successfully installed the following update: Intel SoftwareComponent Driver Update (9.1.10501.3322)
+      2026-12-09 12:24  id 43  Installation Started: Windows has started installing the following update: Intel SoftwareComponent Driver Update (9.1.10501.3322)
+      2026-12-09 12:24  id 19  Installation Successful: Windows successfully installed the following update: Intel System Driver Update (2.4.10400.27)
+      2026-12-09 12:23  id 43  Installation Started: Windows has started installing the following update: Intel System Driver Update (2.4.10400.27)
+      2026-12-09 12:23  id 19  Installation Successful: Windows successfully installed the following update: Intel System Driver Update (2.4.10400.27)
+      2026-12-09 12:23  id 43  Installation Started: Windows has started installing the following update: Intel System Driver Update (2.4.10400.27)
+      2026-12-09 12:23  id 43  Installation Started: Windows has started installing the following update: Dell, Inc. Firmware Driver Update (0.1.24.0)
+      2026-12-09 12:23  id 19  Installation Successful: Windows successfully installed the following update: Intel Corporation Extension Driver Update (32.0.101.9028)
+      2026-12-09 12:23  id 43  Installation Started: Windows has started installing the following update: Intel Corporation Extension Driver Update (32.0.101.9028)
+[INFO] Repair procedures not executed (documentation)
+    Not run by this read-only script: DISM /Online /Cleanup-Image /RestoreHealth and sfc /scannow (require elevation and modify system files); Windows Update troubleshooter. Use only with change approval.

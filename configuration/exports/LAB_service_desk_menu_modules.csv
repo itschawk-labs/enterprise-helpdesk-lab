@@ -1,0 +1,28 @@
+order,title,link_type,table_or_url,roles,active
+10,Incident Management,SEPARATOR,,itil,true
+20,Create LAB Incident,NEW,incident,itil,true
+30,All LAB Incidents,LIST,incident,itil,true
+40,Open LAB Incidents,LIST,incident,itil,true
+50,Assigned to me,LIST,incident,itil,true
+60,Unassigned LAB Incidents,LIST,incident,itil,true
+70,Assignment Queues,SEPARATOR,,itil,true
+80,Tier 1 Service Desk Queue,LIST,incident,itil,true
+90,Tier 2 Technical Support Queue,LIST,incident,itil,true
+100,Network Operations Queue,LIST,incident,itil,true
+110,Identity and Access Management Queue,LIST,incident,itil,true
+120,Security Operations Queue,LIST,incident,itil,true
+130,Systems Administration Queue,LIST,incident,itil,true
+140,Service Requests,SEPARATOR,,itil,true
+150,LAB Requests,LIST,sc_request,itil,true
+160,LAB Requested Items,LIST,sc_req_item,itil,true
+170,LAB Catalog Tasks,LIST,sc_task,itil,true
+180,Knowledge and CMDB,SEPARATOR,,itil,true
+190,LAB Knowledge Articles,LIST,kb_knowledge,itil,true
+200,LAB Computers,LIST,cmdb_ci_computer,itil,true
+210,LAB Infrastructure CIs,LIST,cmdb_ci_hardware,itil,true
+220,SLAs and Reporting,SEPARATOR,,itil,true
+230,LAB Incident SLAs,LIST,task_sla,itil,true
+240,SLA Definitions,LIST,contract_sla,itil,true
+250,Service Operations Workspace,DIRECT,/now/sow/home,itil,true
+260,Platform Analytics,DIRECT,/now/platform-analytics-workspace/home,itil,true
+270,Workflow Studio,DIRECT,/now/workflow-studio/home,itil,true

@@ -1,0 +1,44 @@
+﻿Enterprise IT Service Desk Laboratory - diagnostic report
+Script        : Invoke-LabIdentityDiagnostics
+Purpose       : Identity and account status (sign-in, password, lockout)
+Incident      : INC0010009
+Executed by   : Charles Hawkins (run); toolkit authored by Claude
+Started (UTC) : 2026-12-10 01:09:46
+Finished (UTC): 2026-12-10 01:09:47
+PowerShell    : 5.1.26100.10248   Elevated: False   Redaction: True
+Mode          : read-only diagnostics; no settings changed
+Summary       : INFO=8, OK=1, ACCESS_DENIED=1
+----------------------------------------------------------------------------------------------------
+[INFO] Session user context
+    User <HOST>\<USER>; authentication NTLM; elevated session: False
+      User SID: <SID>
+[INFO] Local administrators membership of current user
+    Member of BUILTIN\Administrators (token): False. Daily-use accounts should normally be standard users.
+[OK] Current local account state
+    Enabled: True; password last set <REDACTED-AGE>; password expires: <REDACTED-DATE>; principal source: Local
+      LastLogon: <REDACTED-DATE>; PasswordRequired: <REDACTED>; UserMayChangePassword: True
+[INFO] Local password and lockout policy (net accounts)
+    Lockout threshold: 10; lockout duration (min): 10; max password age (days): <REDACTED>; min length: <REDACTED>
+      Force user logoff how long after time expires?:       Never
+      Minimum password age (days):                          <REDACTED>
+      Maximum password age (days):                          <REDACTED>
+      Minimum password length:                              <REDACTED>
+      Length of password history maintained:                <REDACTED>
+      Lockout threshold:                                    10
+      Lockout duration (minutes):                           10
+      Lockout observation window (minutes):                 10
+      Computer role:                                        WORKSTATION
+      The command completed successfully.
+      
+[INFO] Device join state (dsregcmd /status)
+    AzureAdJoined : NO; EnterpriseJoined : NO; DomainJoined : NO; WorkplaceJoined : NO; AzureAdPrt : NO
+[INFO] Computer domain / workgroup
+    PartOfDomain: False; Domain/Workgroup: WORKGROUP
+[INFO] Time synchronisation (Kerberos needs < 5 min skew)
+    Windows Time service not running, so w32tm cannot report sync status. W32Time is trigger-start on workgroup PCs; this is normal unless time-sync problems are suspected.
+[INFO] Windows Time service
+    W32Time status: Stopped; start type: Manual (stopped + Manual is normal for a trigger-start service on a workgroup PC)
+[INFO] Stored credentials (count only, no contents)
+    Windows Credential Manager entries for this user: <COUNT-REDACTED> (targets not recorded). Stale saved credentials are a common cause of repeated lockouts after a password change.
+[ACCESS_DENIED] Recent lockout events (Security log 4740/4625)
+    Security log not readable in this session (requires elevation or Event Log Readers membership). Lockout evidence must come from an administrator or the domain controller.

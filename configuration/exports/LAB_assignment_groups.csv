@@ -1,0 +1,7 @@
+name,type,active,email
+LAB Identity and Access Management,itil,true,
+LAB Network Operations,itil,true,
+LAB Security Operations,itil,true,
+LAB Systems Administration,itil,true,
+LAB Tier 1 Service Desk,itil,true,
+LAB Tier 2 Technical Support,itil,true,

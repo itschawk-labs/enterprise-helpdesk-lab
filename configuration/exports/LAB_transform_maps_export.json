@@ -1,0 +1,528 @@
+{
+  "instance": "<instance>.service-now.com",
+  "exported": "2026-12-09 (updated after Milestone 1 model changes)",
+  "source": "Table API read via authenticated browser session",
+  "transform_maps": [
+    {
+      "name": "LAB Company Transform",
+      "sys_id": "9996853d73899310ddeff05d4ab8b70c",
+      "source_table": "u_lab_company_import",
+      "target_table": "core_company",
+      "active": true,
+      "run_business_rules": true,
+      "enforce_mandatory_fields": "All Fields",
+      "create_new_record_on_empty_coalesce_fields": false,
+      "copy_empty_fields": false,
+      "field_maps": [
+        {
+          "source_field": "u_u_city",
+          "target_field": "city",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_u_country",
+          "target_field": "country",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_u_name",
+          "target_field": "name",
+          "coalesce": true,
+          "reference_value_field": "",
+          "choice_action": "create"
+        }
+      ],
+      "transform_scripts": []
+    },
+    {
+      "name": "LAB Computer Transform",
+      "sys_id": "699a41757349d310ddeff05d4ab8b748",
+      "source_table": "u_lab_computer_import",
+      "target_table": "cmdb_ci_computer",
+      "active": true,
+      "run_business_rules": true,
+      "enforce_mandatory_fields": "All Fields",
+      "create_new_record_on_empty_coalesce_fields": false,
+      "copy_empty_fields": false,
+      "field_maps": [
+        {
+          "source_field": "u_asset_tag",
+          "target_field": "asset_tag",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_assigned_to_user_name",
+          "target_field": "assigned_to",
+          "coalesce": false,
+          "reference_value_field": "user_name",
+          "choice_action": "ignore"
+        },
+        {
+          "source_field": "u_company",
+          "target_field": "company",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "ignore"
+        },
+        {
+          "source_field": "u_cpu_type",
+          "target_field": "cpu_type",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_department",
+          "target_field": "department",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "ignore"
+        },
+        {
+          "source_field": "u_disk_space_gb",
+          "target_field": "disk_space",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_install_status",
+          "target_field": "install_status",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_ip_address",
+          "target_field": "ip_address",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_mac_address",
+          "target_field": "mac_address",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_manufacturer",
+          "target_field": "manufacturer",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "ignore"
+        },
+        {
+          "source_field": "u_model_number",
+          "target_field": "model_number",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_name",
+          "target_field": "name",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_os",
+          "target_field": "os",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "ignore"
+        },
+        {
+          "source_field": "u_os_version",
+          "target_field": "os_version",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_ram_mb",
+          "target_field": "ram",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_serial_number",
+          "target_field": "serial_number",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_model_number",
+          "target_field": "model_id",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "reject"
+        }
+      ],
+      "transform_scripts": [
+        {
+          "when": "onBefore",
+          "order": 100,
+          "active": true,
+          "file": "transform_scripts/LAB_Computer_Transform_onBefore.js",
+          "length": 803,
+          "sha256_prefix": "71879d20d4a9880e"
+        }
+      ]
+    },
+    {
+      "name": "LAB Incident Transform",
+      "sys_id": "8dcac5757349d310ddeff05d4ab8b752",
+      "source_table": "u_lab_incident_import",
+      "target_table": "incident",
+      "active": true,
+      "run_business_rules": true,
+      "enforce_mandatory_fields": "All Fields",
+      "create_new_record_on_empty_coalesce_fields": false,
+      "copy_empty_fields": false,
+      "field_maps": [
+        {
+          "source_field": "u_assignment_group",
+          "target_field": "assignment_group",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_caller_user_name",
+          "target_field": "caller_id",
+          "coalesce": false,
+          "reference_value_field": "user_name",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_category",
+          "target_field": "category",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_cmdb_ci_name",
+          "target_field": "cmdb_ci",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "ignore"
+        },
+        {
+          "source_field": "u_company",
+          "target_field": "company",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_contact_type",
+          "target_field": "contact_type",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_description",
+          "target_field": "description",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_impact",
+          "target_field": "impact",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_lab_id",
+          "target_field": "correlation_id",
+          "coalesce": true,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_scenario",
+          "target_field": "correlation_display",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_short_description",
+          "target_field": "short_description",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_subcategory",
+          "target_field": "subcategory",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_urgency",
+          "target_field": "urgency",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "reject"
+        }
+      ],
+      "transform_scripts": [
+        {
+          "when": "onBefore",
+          "order": 100,
+          "active": true,
+          "file": "transform_scripts/LAB_Incident_Transform_onBefore.js",
+          "length": 449,
+          "sha256_prefix": "2ce8cb0463f8e18f"
+        }
+      ]
+    },
+    {
+      "name": "LAB Infrastructure CI Transform",
+      "sys_id": "68cac5757349d310ddeff05d4ab8b716",
+      "source_table": "u_lab_infra_ci_import",
+      "target_table": "cmdb_ci_hardware",
+      "active": true,
+      "run_business_rules": true,
+      "enforce_mandatory_fields": "All Fields",
+      "create_new_record_on_empty_coalesce_fields": false,
+      "copy_empty_fields": false,
+      "field_maps": [
+        {
+          "source_field": "u_ci_id",
+          "target_field": "correlation_id",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_ip_address",
+          "target_field": "ip_address",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_mac_address",
+          "target_field": "mac_address",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_name",
+          "target_field": "name",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_serial_number",
+          "target_field": "serial_number",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_short_description",
+          "target_field": "short_description",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        }
+      ],
+      "transform_scripts": [
+        {
+          "when": "onBefore",
+          "order": 100,
+          "active": true,
+          "file": "transform_scripts/LAB_Infrastructure_CI_Transform_onBefore.js",
+          "length": 2553,
+          "note": "updated 2026-12-09: resolves model_id by manufacturer + name, errors if missing"
+        }
+      ]
+    },
+    {
+      "name": "LAB Knowledge Transform",
+      "sys_id": "3dcac5757349d310ddeff05d4ab8b7ea",
+      "source_table": "u_lab_kb_import",
+      "target_table": "kb_knowledge",
+      "active": true,
+      "run_business_rules": true,
+      "enforce_mandatory_fields": "All Fields",
+      "create_new_record_on_empty_coalesce_fields": false,
+      "copy_empty_fields": false,
+      "field_maps": [
+        {
+          "source_field": "u_author_user_name",
+          "target_field": "author",
+          "coalesce": false,
+          "reference_value_field": "user_name",
+          "choice_action": "ignore"
+        },
+        {
+          "source_field": "u_knowledge_base",
+          "target_field": "kb_knowledge_base",
+          "coalesce": false,
+          "reference_value_field": "title",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_meta",
+          "target_field": "meta",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_short_description",
+          "target_field": "short_description",
+          "coalesce": true,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_text",
+          "target_field": "text",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_workflow_state",
+          "target_field": "workflow_state",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "reject"
+        }
+      ],
+      "transform_scripts": [
+        {
+          "when": "onBefore",
+          "order": 100,
+          "active": true,
+          "file": "transform_scripts/LAB_Knowledge_Transform_onBefore.js",
+          "length": 340,
+          "sha256_prefix": "204729f51184cfc0"
+        }
+      ]
+    },
+    {
+      "name": "LAB User Transform",
+      "sys_id": "f49a45357349d310ddeff05d4ab8b769",
+      "source_table": "u_lab_user_import",
+      "target_table": "sys_user",
+      "active": true,
+      "run_business_rules": true,
+      "enforce_mandatory_fields": "All Fields",
+      "create_new_record_on_empty_coalesce_fields": false,
+      "copy_empty_fields": false,
+      "field_maps": [
+        {
+          "source_field": "u_active",
+          "target_field": "active",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_company",
+          "target_field": "company",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_department",
+          "target_field": "department",
+          "coalesce": false,
+          "reference_value_field": "name",
+          "choice_action": "reject"
+        },
+        {
+          "source_field": "u_email",
+          "target_field": "email",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_employee_number",
+          "target_field": "employee_number",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_first_name",
+          "target_field": "first_name",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_last_name",
+          "target_field": "last_name",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_manager_user_name",
+          "target_field": "manager",
+          "coalesce": false,
+          "reference_value_field": "user_name",
+          "choice_action": "ignore"
+        },
+        {
+          "source_field": "u_phone",
+          "target_field": "phone",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_title",
+          "target_field": "title",
+          "coalesce": false,
+          "reference_value_field": "",
+          "choice_action": "create"
+        },
+        {
+          "source_field": "u_user_name",
+          "target_field": "user_name",
+          "coalesce": true,
+          "reference_value_field": "",
+          "choice_action": "create"
+        }
+      ],
+      "transform_scripts": [
+        {
+          "when": "onBefore",
+          "order": 100,
+          "active": true,
+          "file": "transform_scripts/LAB_User_Transform_onBefore.js",
+          "length": 459,
+          "sha256_prefix": "6f7710e429ae312f"
+        }
+      ]
+    }
+  ]
+}

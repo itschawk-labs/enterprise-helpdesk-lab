@@ -1,0 +1,79 @@
+﻿{
+    "script":  "Invoke-LabNetworkDiagnostics",
+    "purpose":  "Network connectivity and DNS resolution",
+    "incident":  "INC0010003",
+    "executedBy":  "Charles Hawkins (run); toolkit authored by Claude",
+    "startedUtc":  "2026-12-10T01:04:53.2632417Z",
+    "finishedUtc":  "2026-12-10T01:05:08.0268961Z",
+    "psVersion":  "5.1.26100.10248",
+    "elevated":  false,
+    "redacted":  true,
+    "results":  [
+                    {
+                        "Check":  "Active adapters and IP configuration",
+                        "Status":  "OK",
+                        "Observation":  "2 active adapter(s)",
+                        "Detail":  "Ethernet 2: IPv4 <PRIVATE-IPv4-HOSTONLY>/24; gateway \nWi-Fi: IPv4 <PRIVATE-IPv4-WIFI>/24; gateway <PRIVATE-IPv4-GATEWAY>"
+                    },
+                    {
+                        "Check":  "Configured DNS servers",
+                        "Status":  "INFO",
+                        "Observation":  "1 interface(s) with DNS servers",
+                        "Detail":  "Wi-Fi: <PRIVATE-IPv4-GATEWAY>"
+                    },
+                    {
+                        "Check":  "DNS suffix search list",
+                        "Status":  "INFO",
+                        "Observation":  "Suffix search list: (none). Short internal names only resolve if a matching suffix or DNS zone exists.",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "Default gateway reachability (ICMP)",
+                        "Status":  "OK",
+                        "Observation":  "Gateway <PRIVATE-IPv4-GATEWAY> replies to ping: True (some gateways block ICMP)",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "DNS resolution: intranet.northstar.lab",
+                        "Status":  "FAIL",
+                        "Observation":  "Did not resolve after 265 ms: intranet.northstar.lab : DNS name does not exist",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "DNS resolution: www.example.com",
+                        "Status":  "OK",
+                        "Observation":  "Resolved in 62 ms -\u003e \u003cIPv6-GLOBAL\u003e, \u003cIPv6-GLOBAL\u003e, \u003cPUBLIC-IPv4\u003e, \u003cPUBLIC-IPv4\u003e",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "DNS resolution: learn.microsoft.com",
+                        "Status":  "OK",
+                        "Observation":  "Resolved in 144 ms -\u003e \u003cIPv6-GLOBAL\u003e, \u003cIPv6-GLOBAL\u003e, \u003cPUBLIC-IPv4\u003e",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "TCP reachability: www.example.com:443",
+                        "Status":  "OK",
+                        "Observation":  "Connected in 1410 ms",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "TCP reachability: learn.microsoft.com:443",
+                        "Status":  "OK",
+                        "Observation":  "Connected in 689 ms",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "WinHTTP proxy",
+                        "Status":  "INFO",
+                        "Observation":  "Current WinHTTP proxy settings:     Direct access (no proxy server).",
+                        "Detail":  ""
+                    },
+                    {
+                        "Check":  "DNS client cache size",
+                        "Status":  "INFO",
+                        "Observation":  "0 cached entries (cache not flushed by this read-only script)",
+                        "Detail":  ""
+                    }
+                ]
+}

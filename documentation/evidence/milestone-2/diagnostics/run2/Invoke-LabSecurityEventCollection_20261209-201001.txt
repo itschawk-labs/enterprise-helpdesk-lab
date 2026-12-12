@@ -1,0 +1,30 @@
+﻿Enterprise IT Service Desk Laboratory - diagnostic report
+Script        : Invoke-LabSecurityEventCollection
+Purpose       : Security posture and event collection (first response)
+Incident      : INC0010032
+Executed by   : Charles Hawkins (run); toolkit authored by Claude
+Started (UTC) : 2026-12-10 01:09:57
+Finished (UTC): 2026-12-10 01:10:01
+PowerShell    : 5.1.26100.10248   Elevated: False   Redaction: True
+Mode          : read-only diagnostics; no settings changed
+Summary       : OK=5, ACCESS_DENIED=2, INFO=2
+----------------------------------------------------------------------------------------------------
+[OK] Microsoft Defender Antivirus status
+    AV enabled: True; real-time: True; signature age: 0 day(s); tamper protection: True
+      Signature version 1.465.19.0, last updated 12/09/2026 07:01:07; last quick scan age 1 day(s)
+[OK] Defender detections (Operational log 1116/1117, last 7 days)
+    No detections or remediation events recorded
+[OK] Windows Firewall profiles
+    Domain: True; Private: True; Public: True
+[OK] User Account Control
+    EnableLUA: 1; admin consent prompt behaviour: 5
+[ACCESS_DENIED] Failed logons (Security 4625, last 7 days)
+    Security log not readable in this session (requires elevation). Escalate log collection to the security team.
+[ACCESS_DENIED] Explicit-credential logons (Security 4648, last 7 days)
+    Security log not readable in this session (requires elevation). Escalate log collection to the security team.
+[INFO] PowerShell script-block events (4104, last 7 days)
+    200 or more (query capped at 200) script-block logging event(s) (content not collected)
+[OK] Unexpected shutdowns (System 41/6008, last 7 days)
+    0 unexpected shutdown event(s)
+[INFO] Containment actions not executed (documentation)
+    Not performed by this script: network isolation, credential reset, session revocation, quarantine or log export. These are containment decisions for the security team and require authorisation.
